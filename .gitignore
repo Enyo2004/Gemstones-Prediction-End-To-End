@@ -216,3 +216,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# LOGS FOLDER # 
+logs
+
+# artifacts folder # 
+artifacts
+
+# research # 
+research_notebooks
+
+# modal training script # 
+modal_training.py
+
+# gemi icon # 
+gem.ico
+
+# uv files # 
+pyproject.toml
+uv.lock
+

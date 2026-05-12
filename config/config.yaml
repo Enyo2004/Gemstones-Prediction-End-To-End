@@ -1,0 +1,50 @@
+artifact_root: artifacts 
+
+# DATA INGESTION # 
+# copy and paste the files into the artifacts directory # 
+data_ingestion: 
+  train_dataset_url: dataset/train
+  test_dataset_url: dataset/test
+  artifact_dir: artifacts/data_ingestion
+
+## DATA VALIDATION ## 
+data_validation: 
+  train_dataset_artifact: artifacts/data_ingestion/train
+  test_dataset_artifact: artifacts/data_ingestion/test
+  artifact_dir: artifacts/data_validation/passed_status.txt
+
+## DATA TRANSFORMATION ## 
+# save the datasets in .tf format # 
+data_transformation: 
+  status_dir: artifacts/data_validation/passed_status.txt
+  train_dataset_dir: artifacts/data_ingestion/train
+  test_dataset_dir: artifacts/data_ingestion/test
+  train_dataset_artifact: artifacts/data_transformation/train_set
+  test_dataset_artifact: artifacts/data_transformation/test_set
+  validation_dataset_artifact: artifacts/data_transformation/val_set
+  classes_artifact: artifacts/data_transformation/classes/classes.npy
+
+
+## MODEL TRAINER ## 
+# train the model with Hyperparameter-fine-tuning and save the keras model # 
+model_trainer: 
+  classes_dir: artifacts/data_transformation/classes/classes.npy
+  train_dataset_dir: artifacts/data_transformation/train_set
+  test_dataset_dir: artifacts/data_transformation/test_set
+  trained_model_dir: modal_model/efficientNetB0.keras
+  fine_tuned_model_artifact: artifacts/model_trainer/fine_tuned_model.keras
+  status_training_file: artifacts/model_trainer/status_fine_tuned_model.txt
+  data_transformation_status_dir: artifacts/data_validation/passed_status.txt
+
+## MODEL EVALUATION ## 
+# evaluate the model's performance (with the use of mlflow tracking) # 
+model_evaluation: 
+  data_transformation_validation_dataset_dir: artifacts/data_transformation/val_set
+  model_trainer_status_training_file: artifacts/model_trainer/status_fine_tuned_model.txt
+  model_trainer_data_transformation_status_dir: artifacts/data_validation/passed_status.txt
+  model_trainer_trained_model: modal_model/efficientNetB0.keras
+  model_trainer_fined_tuned_model: artifacts/model_trainer/fine_tuned_model.keras
+  model_accuracy_val_dataset_artifact: artifacts/model_evaluation/evaluation.txt
+  prediction_model_artifact: artifacts/model_evaluation/final_model/final_model.keras
+  metrics_artifact: artifacts/model_evaluation/metrics/metrics.txt
+

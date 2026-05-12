@@ -1,0 +1,17 @@
+data_transformation:
+  batch_size: 32
+  label_mode: int
+  image_size: 224
+  validation_split: 0.20
+  seed: 42
+
+
+model_trainer: 
+  fine_tune: "no"
+  initial_epoch: 20 
+  total_epochs: 25
+  batch_size: 32
+
+
+model_evaluation: 
+  mlflow_tracking: "False"
