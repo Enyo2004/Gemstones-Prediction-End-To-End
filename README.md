@@ -63,7 +63,7 @@ Each stage is fully independent and can be run individually or as part of the fu
 ### Installation
 
 ```bash
-git clone https://github.com/your-username/GEMSTONES_END_TO_END.git
+git clone https://github.com/Enyo2004/Gemstones-Prediction-End-To-End.git
 cd GEMSTONES_END_TO_END
 pip install -r requirements.txt
 # for cuda usage (optional) BETTER PERFORMANCE IN FINE-TUNING# 
